@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto text-center">
+        <div class="card mt-5">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Счётчик посещений</h3>
+            </div>
+            <div class="card-body">
+                <h1 class="display-1">{{ visits }}</h1>
+                <p class="lead">
+                    {% if visits == 1 %}
+                        Вы посетили эту страницу {{ visits }} раз.
+                    {% else %}
+                        Вы посетили эту страницу {{ visits }} раза.
+                    {% endif %}
+                </p>
+                <hr>
+                <p class="text-muted">
+                    Счётчик работает на основе Flask session.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
